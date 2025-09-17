@@ -1,12 +1,13 @@
 import express from 'express';
+import routes from './routes/index';
+
 const app = express();
+const port = 3000;
 
-app.get('/', (req, res) => {
-  const name = process.env.NAME || 'World';
-  res.send(`Hello ${name}!`);
-});
+app.use('/api', routes);
 
-const port = parseInt(process.env.PORT || '3000');
 app.listen(port, () => {
-  console.log(`listening on port ${port}`);
+  console.log(`server started at http://localhost:${port}`)
 });
+
+export default app;
